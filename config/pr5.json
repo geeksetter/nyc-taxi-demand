@@ -1,0 +1,14 @@
+{
+  "mae_limit_multiplier": 1.15,
+  "psi_limit": 0.25,
+  "week_hours": 168,
+  "candidate_min_gain_pct": 2.0,
+  "candidate_min_seasonal_gain_pct": 15.0,
+  "candidate_max_wape_increase_pp": 0.25,
+  "candidate_max_worst_week_increase_pct": 5.0,
+  "candidate_training_cutoff": "2024-06-12T23:00:00+00:00",
+  "candidate_validation": "batch_04",
+  "candidate_auto_promote": false,
+  "max_hourly_upload_rows": 10000,
+  "forecast_hours": 24
+}

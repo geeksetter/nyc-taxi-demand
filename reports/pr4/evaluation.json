@@ -1,0 +1,876 @@
+{
+  "protocol": {
+    "version": "pr4-v1",
+    "fixed_before_holdout_scoring": true,
+    "model": "E049",
+    "baseline": "E001",
+    "comparators": "next configuration and best distinct trained family ordered only by CV MAE",
+    "main_metric": "MAE",
+    "auxiliary_metrics": [
+      "RMSE",
+      "WAPE",
+      "bias"
+    ],
+    "test_min_gain_pct": 15,
+    "test_max_mae_cv_multiplier": 1.25,
+    "test_require_positive_paired_ci_vs_baseline": true,
+    "batch_max_mae_test_multiplier": 1.15,
+    "batch_require_gain_vs_baseline": true,
+    "psi_moderate": 0.1,
+    "psi_alert_above": 0.25,
+    "psi_bins": 10,
+    "psi_additive_count": 0.5,
+    "minimum_monitoring_hours": 168,
+    "consecutive_bad_windows": 2,
+    "bootstrap_repeats": 5000,
+    "bootstrap_block_hours": 24,
+    "bootstrap_sensitivity_hours": 48,
+    "seed": 42,
+    "permutation_repeats": 20,
+    "local_examples": [
+      "minimum_absolute_error",
+      "maximum_absolute_error"
+    ],
+    "slices": [
+      "local_hour:00-05,06-09,10-15,16-20,21-23",
+      "weekday_vs_weekend",
+      "rain_previous_hour_gt_0.5mm"
+    ],
+    "stress_noise_sd": [
+      0.05,
+      0.1
+    ],
+    "stress_missing_share": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "stress_repeats": 30,
+    "training_context_hours": 168
+  },
+  "protocol_sha256": "2ae1e849f0af1b6ab0fb0edd9695d2f69f4dd8581fddba7b706460151e80b24b",
+  "model_sha256": "1e920aa34cfe30ea52136de3df8029f3899604c28a3f4b5ffee49a86d8629400",
+  "source_sha256": "abfc93808d9fc4c0df6793fc4d9a577278b3a4c1093a3d1f293bcfff63f29f20",
+  "runner": "E041",
+  "other": "E032",
+  "train_rows": 1928,
+  "test_rows": 524,
+  "test_start": "2024-03-28 09:00:00",
+  "test_end": "2024-04-19 04:00:00",
+  "fit_meta": {
+    "version": "v1",
+    "trained_at_utc": "2026-11-13T11:32:47.291931+00:00",
+    "source_commit": "aea24b5b8525e6068a9616738deac476b9b5f2a3",
+    "data_sha256": "abfc93808d9fc4c0df6793fc4d9a577278b3a4c1093a3d1f293bcfff63f29f20",
+    "plan_sha256": "8c36dad998ca629b93e4980f3532d30816ca7d3cae528699df6b0f7b15c48319",
+    "python": "3.12.14",
+    "platform": "macOS-26.4.1-arm64-arm-64bit",
+    "scikit_learn": "1.7.2",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "seed": 42,
+    "threads": 1,
+    "split": {
+      "train_raw_rows": 2096,
+      "feature_rows": 1928,
+      "warmup_rows": 168,
+      "train_start_local": "2024-01-01 00:00:00",
+      "train_end_local": "2024-03-28 08:00:00",
+      "feature_start_local": "2024-01-08 00:00:00",
+      "holdout_rows": 524,
+      "holdout_start_local": "2024-03-28 09:00:00",
+      "holdout_end_local": "2024-04-19 04:00:00",
+      "holdout_used": false,
+      "incoming_used": false
+    },
+    "chosen": {
+      "experiment": "E049",
+      "family": "boosting",
+      "stage": "tuning",
+      "features": "full",
+      "params": "{\"l2_regularization\": 10.0, \"learning_rate\": 0.08, \"max_iter\": 400, \"max_leaf_nodes\": 7}",
+      "mae_mean": 356.1925169144589,
+      "mae_std": 71.06782121324143,
+      "rmse_mean": 537.6516803054144,
+      "wape_mean": 7.687355521608315,
+      "train_mae_mean": 162.2722637333618,
+      "fit_seconds_mean": 0.20115777499740944,
+      "nonzero_mean": null
+    },
+    "minimum_mae": 356.1925169144589,
+    "selected_families_for_tuning": [
+      "boosting",
+      "lasso"
+    ],
+    "tuning_grids": {
+      "boosting": {
+        "learning_rate": [
+          0.03,
+          0.08
+        ],
+        "max_iter": [
+          200,
+          400
+        ],
+        "max_leaf_nodes": [
+          7,
+          15
+        ],
+        "l2_regularization": [
+          1.0,
+          10.0
+        ]
+      },
+      "lasso": {
+        "alpha": [
+          0.01,
+          0.1,
+          1,
+          10,
+          100,
+          1000,
+          10000
+        ]
+      }
+    },
+    "experiment_count": 50,
+    "fold_fit_count": 245,
+    "warnings_count": 0,
+    "reload_prediction_max_abs_delta": 0.0,
+    "model_sha256": "1e920aa34cfe30ea52136de3df8029f3899604c28a3f4b5ffee49a86d8629400",
+    "feature_columns": [
+      "is_holiday",
+      "temp_lag_1",
+      "precip_lag_1",
+      "wind_lag_1",
+      "snow_lag_1",
+      "lag_1",
+      "lag_24",
+      "lag_168",
+      "roll_mean_24",
+      "roll_std_24",
+      "weekend_night",
+      "is_rain_lag_1",
+      "is_snow_lag_1",
+      "hour_sin",
+      "hour_cos",
+      "weather_imputed",
+      "hour_of_day_0",
+      "hour_of_day_1",
+      "hour_of_day_2",
+      "hour_of_day_3",
+      "hour_of_day_4",
+      "hour_of_day_5",
+      "hour_of_day_6",
+      "hour_of_day_7",
+      "hour_of_day_8",
+      "hour_of_day_9",
+      "hour_of_day_10",
+      "hour_of_day_11",
+      "hour_of_day_12",
+      "hour_of_day_13",
+      "hour_of_day_14",
+      "hour_of_day_15",
+      "hour_of_day_16",
+      "hour_of_day_17",
+      "hour_of_day_18",
+      "hour_of_day_19",
+      "hour_of_day_20",
+      "hour_of_day_21",
+      "hour_of_day_22",
+      "hour_of_day_23",
+      "dow_0",
+      "dow_1",
+      "dow_2",
+      "dow_3",
+      "dow_4",
+      "dow_5",
+      "dow_6"
+    ],
+    "main_experiment_ids": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007"
+    ],
+    "rule": "Smallest complexity among candidates whose mean CV MAE is at most 1.01 times the minimum; within a family choose the lowest MAE.",
+    "forecast_mode": "Sequential one-hour replay: past facts become available after each completed hour; this is not a fixed-origin 240-hour forecast.",
+    "source_hashes": {
+      "src/features.py": "de8a70382dab6813955c1d1081c0c6dfcc8f87756bff912e7ab7af50b4f0ab8f",
+      "scripts/train_pr3.py": "6a3c67fe55567903a93ed76f515057dcd02d42866c9b2190c2ffd09ebe2c2b08",
+      "config/pr3_plan.json": "8c36dad998ca629b93e4980f3532d30816ca7d3cae528699df6b0f7b15c48319"
+    },
+    "execution_commit": "8e3a91ba1fda95a722fe98fda80f91c42dfe6512",
+    "requirements_sha256": "b0c81e40b1d77c1bdebab0b28dc52ec9d175da4a771cbceb6ab652ba1d8e6d7c",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "pyarrow": "26.0.1",
+      "matplotlib": "3.11.2",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.68.0",
+      "kiwisolver": "1.5.1",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "3.0.0",
+      "pytz": "2026.6",
+      "tzdata": "2026.6",
+      "six": "1.17.0",
+      "pillow": "13.0.0",
+      "packaging": "26.3",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3",
+      "joblib": "1.5.2",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "holdout": {
+    "E049": {
+      "mae": 317.53213530686116,
+      "rmse": 458.1396471792461,
+      "wape": 6.282902466113267,
+      "bias": -4.169319678431347
+    },
+    "E001": {
+      "mae": 523.7767175572519,
+      "rmse": 744.4764657229045,
+      "wape": 10.36379523367902,
+      "bias": -71.78053435114504
+    },
+    "E041": {
+      "mae": 310.1947040991226,
+      "rmse": 446.62214407589505,
+      "wape": 6.137719161798299,
+      "bias": -9.348730415460052
+    },
+    "E032": {
+      "mae": 378.45029777087666,
+      "rmse": 517.1490512899763,
+      "wape": 7.488269830919889,
+      "bias": -64.5352148101565
+    }
+  },
+  "cv": {
+    "E049": {
+      "family": "boosting",
+      "mae_mean": 356.1925169144589,
+      "rmse_mean": 537.6516803054144,
+      "wape_mean": 7.687355521608315
+    },
+    "E001": {
+      "family": "seasonal",
+      "mae_mean": 559.0158333333333,
+      "rmse_mean": 856.937202060458,
+      "wape_mean": 12.119557518104802
+    },
+    "E041": {
+      "family": "boosting",
+      "mae_mean": 359.4638036491169,
+      "rmse_mean": 537.7494759302256,
+      "wape_mean": 7.756241252078434
+    },
+    "E032": {
+      "family": "ridge",
+      "mae_mean": 379.9110854765737,
+      "rmse_mean": 527.6708790015264,
+      "wape_mean": 8.233521492946513
+    }
+  },
+  "gain": 39.37643185291966,
+  "gates": {
+    "mae": true,
+    "gain": true,
+    "interval": true
+  },
+  "boot": {
+    "intervals": {
+      "E049": {
+        "mae": [
+          283.47739305013624,
+          353.6748445865413
+        ],
+        "rmse": [
+          406.2033102948921,
+          508.7869728643829
+        ],
+        "wape": [
+          5.753347698485695,
+          6.857314821886641
+        ]
+      },
+      "E001": {
+        "mae": [
+          432.9922709923664,
+          614.8068702290076
+        ],
+        "rmse": [
+          636.2165733587577,
+          843.6196192455496
+        ],
+        "wape": [
+          8.866403047503171,
+          11.82900600407335
+        ]
+      },
+      "E041": {
+        "mae": [
+          275.7937607788107,
+          344.01315098070376
+        ],
+        "rmse": [
+          399.1990644407132,
+          492.1864025590144
+        ],
+        "wape": [
+          5.602857936869826,
+          6.700933703522034
+        ]
+      },
+      "E032": {
+        "mae": [
+          335.5759127923932,
+          422.4606291063342
+        ],
+        "rmse": [
+          462.4407055216786,
+          569.2668996209486
+        ],
+        "wape": [
+          6.790301653003912,
+          8.29569747650558
+        ]
+      }
+    },
+    "paired_mae_gain": {
+      "E001": [
+        124.06676947979345,
+        293.4188965009467
+      ],
+      "E041": [
+        -17.407922784616932,
+        2.3015347335608944
+      ],
+      "E032": [
+        30.788698293646856,
+        92.3366477736313
+      ]
+    }
+  },
+  "sensitivity_48": {
+    "E001": [
+      125.58786301802589,
+      287.5403022323612
+    ],
+    "E041": [
+      -16.545356642183027,
+      0.9832185357739677
+    ],
+    "E032": [
+      32.94252606341415,
+      89.88410127097042
+    ]
+  },
+  "slices": [
+    {
+      "slice": "00:00-05:59",
+      "count": 131,
+      "actual_mean": 1672.9236641221373,
+      "lag_mae": 285.5648854961832,
+      "mae": 192.5474101949208,
+      "rmse": 284.7016320425338,
+      "wape": 11.509635156960947,
+      "bias": 5.604729761367555
+    },
+    {
+      "slice": "06:00-09:59",
+      "count": 85,
+      "actual_mean": 3658.247058823529,
+      "lag_mae": 419.22352941176473,
+      "mae": 240.42774497407166,
+      "rmse": 333.3192126354578,
+      "wape": 6.572211802758663,
+      "bias": 22.207393969250926
+    },
+    {
+      "slice": "10:00-15:59",
+      "count": 132,
+      "actual_mean": 6230.136363636364,
+      "lag_mae": 497.1363636363636,
+      "mae": 265.6781020004371,
+      "rmse": 345.587750173348,
+      "wape": 4.264402679067009,
+      "bias": -27.383935945167703
+    },
+    {
+      "slice": "16:00-20:59",
+      "count": 110,
+      "actual_mean": 7813.118181818182,
+      "lag_mae": 799.7636363636364,
+      "mae": 446.37488785191783,
+      "rmse": 596.8865330597577,
+      "wape": 5.713146498803407,
+      "bias": -84.4863608726038
+    },
+    {
+      "slice": "21:00-23:59",
+      "count": 66,
+      "actual_mean": 6610.954545454545,
+      "lag_mae": 724.5454545454545,
+      "mae": 553.879132040847,
+      "rmse": 727.8710785537352,
+      "wape": 8.378202092187646,
+      "bias": 122.75163095644012
+    },
+    {
+      "slice": "Будни",
+      "count": 380,
+      "actual_mean": 5154.36052631579,
+      "lag_mae": 540.3368421052631,
+      "mae": 310.0374953964028,
+      "rmse": 456.2171968466639,
+      "wape": 6.015052571768976,
+      "bias": -10.11902708594091
+    },
+    {
+      "slice": "Выходные",
+      "count": 144,
+      "actual_mean": 4788.826388888889,
+      "lag_mae": 480.0763888888889,
+      "mae": 337.309657292793,
+      "rmse": 463.17447040403266,
+      "wape": 7.0436810587960395,
+      "bias": 11.531297091385563
+    },
+    {
+      "slice": "Осадки > 0,5 мм",
+      "count": 57,
+      "actual_mean": 6363.912280701755,
+      "lag_mae": 764.2280701754386,
+      "mae": 455.65860525480144,
+      "rmse": 635.6617990784559,
+      "wape": 7.160039063337868,
+      "bias": -71.85781439835824
+    },
+    {
+      "slice": "Осадки ≤ 0,5 мм",
+      "count": 467,
+      "actual_mean": 4894.014989293362,
+      "lag_mae": 494.42826552462526,
+      "mae": 300.67301584854727,
+      "rmse": 431.4995937687341,
+      "wape": 6.143688086496051,
+      "bias": 4.0924452017310395
+    }
+  ],
+  "importance": [
+    {
+      "feature": "lag_1",
+      "delta_mae": 1594.4485247574455,
+      "sd": 55.57032618848368
+    },
+    {
+      "feature": "lag_168",
+      "delta_mae": 686.4855674201585,
+      "sd": 25.270265026568318
+    },
+    {
+      "feature": "hour_of_day",
+      "delta_mae": 302.7406657745622,
+      "sd": 16.975752582876808
+    },
+    {
+      "feature": "lag_24",
+      "delta_mae": 177.6777139955846,
+      "sd": 12.164575484547425
+    },
+    {
+      "feature": "dow",
+      "delta_mae": 40.88860748934216,
+      "sd": 4.164855885044881
+    },
+    {
+      "feature": "roll_std_24",
+      "delta_mae": 18.031960467929952,
+      "sd": 3.0714402510801837
+    },
+    {
+      "feature": "wind_lag_1",
+      "delta_mae": 5.94459966380335,
+      "sd": 2.7740585611694453
+    },
+    {
+      "feature": "roll_mean_24",
+      "delta_mae": 5.6234095820524574,
+      "sd": 2.368222404458645
+    },
+    {
+      "feature": "precip_lag_1",
+      "delta_mae": 1.357279993693774,
+      "sd": 0.5889040155047984
+    },
+    {
+      "feature": "is_holiday",
+      "delta_mae": 0.0,
+      "sd": 0.0
+    },
+    {
+      "feature": "snow_lag_1",
+      "delta_mae": 0.0,
+      "sd": 0.0
+    },
+    {
+      "feature": "weather_imputed",
+      "delta_mae": 0.0,
+      "sd": 0.0
+    },
+    {
+      "feature": "temp_lag_1",
+      "delta_mae": -1.3742799215944501,
+      "sd": 1.543802812979102
+    }
+  ],
+  "top": [
+    "lag_1",
+    "lag_168",
+    "hour_of_day"
+  ],
+  "local": [
+    {
+      "name": "Малая ошибка",
+      "hour": "2024-04-17 11:00:00",
+      "fact": 5859,
+      "prediction": 5858.704044962718,
+      "baseline": 5736.0,
+      "impacts": [
+        {
+          "feature": "lag_1",
+          "value": 5716.0,
+          "typical": 5090.0,
+          "alternative": 5389.140487670397,
+          "delta": -469.5635572923211
+        },
+        {
+          "feature": "lag_168",
+          "value": 5736.0,
+          "typical": 4939.0,
+          "alternative": 5704.094836481575,
+          "delta": -154.60920848114347
+        },
+        {
+          "feature": "hour_of_day",
+          "value": 11.0,
+          "typical": 0.0,
+          "alternative": 5184.445526724155,
+          "delta": -674.2585182385637
+        }
+      ]
+    },
+    {
+      "name": "Крупная ошибка",
+      "hour": "2024-04-11 23:00:00",
+      "fact": 7208,
+      "prediction": 9302.982716647535,
+      "baseline": 6955.0,
+      "impacts": [
+        {
+          "feature": "lag_1",
+          "value": 9505.0,
+          "typical": 5090.0,
+          "alternative": 4944.391489720381,
+          "delta": -4358.591226927154
+        },
+        {
+          "feature": "lag_168",
+          "value": 6955.0,
+          "typical": 4939.0,
+          "alternative": 8258.693666578396,
+          "delta": -1044.2890500691392
+        },
+        {
+          "feature": "hour_of_day",
+          "value": 23.0,
+          "typical": 0.0,
+          "alternative": 9192.98331573333,
+          "delta": -109.99940091420467
+        }
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "mode": "noise",
+      "level": 0.05,
+      "mae": 324.3932690477545,
+      "sd": 5.032287938459728,
+      "delta_pct": 2.160768305942562
+    },
+    {
+      "mode": "noise",
+      "level": 0.1,
+      "mae": 350.73808869383237,
+      "sd": 8.363732366144887,
+      "delta_pct": 10.457509554074317
+    },
+    {
+      "mode": "missing",
+      "level": 0.01,
+      "mae": 333.4517454700485,
+      "sd": 5.335209210240095,
+      "delta_pct": 5.013543006537802
+    },
+    {
+      "mode": "missing",
+      "level": 0.05,
+      "mae": 394.08058664855673,
+      "sd": 10.012059456263492,
+      "delta_pct": 24.1073084674468
+    },
+    {
+      "mode": "missing",
+      "level": 0.1,
+      "mae": 473.827065415301,
+      "sd": 14.361305375719356,
+      "delta_pct": 49.22176772987004
+    }
+  ],
+  "batches": [
+    {
+      "batch": "batch_01",
+      "n": 437,
+      "start": "2024-04-19 05:00:00",
+      "end": "2024-05-07 09:00:00",
+      "sha256": "2bfd4fd490e1b5840555693e97582ccb09c9682db5f69f7fa11f920e9720253c",
+      "scores": {
+        "mae": 266.4525475770213,
+        "rmse": 383.71945033531927,
+        "wape": 5.612975007708375,
+        "bias": 54.73809818356413
+      },
+      "baseline": {
+        "mae": 504.44393592677346,
+        "rmse": 710.5325813775781,
+        "wape": 10.62639945046337,
+        "bias": -40.8649885583524
+      },
+      "psi": {
+        "lag_1": 0.06924201377273972,
+        "lag_168": 0.08369948192435075,
+        "hour_of_day": 0.0002469875643545486
+      },
+      "issues": [],
+      "gain": 47.17895714466468,
+      "passes": true,
+      "drift_alert": false
+    },
+    {
+      "batch": "batch_02",
+      "n": 437,
+      "start": "2024-05-07 10:00:00",
+      "end": "2024-05-25 14:00:00",
+      "sha256": "3fbc6bcca85c49dfa010489e5a27e62a8cdf0aa9e5c0a340b2abdd2a024f1e27",
+      "scores": {
+        "mae": 316.11589707207077,
+        "rmse": 451.16176502627326,
+        "wape": 6.032116541563775,
+        "bias": 88.29947292742924
+      },
+      "baseline": {
+        "mae": 483.9153318077803,
+        "rmse": 739.1307359670943,
+        "wape": 9.234061636098387,
+        "bias": 67.46224256292906
+      },
+      "psi": {
+        "lag_1": 0.292882446600713,
+        "lag_168": 0.41161319905808114,
+        "hour_of_day": 0.0004749730646187456
+      },
+      "issues": [],
+      "gain": 34.67537060850191,
+      "passes": true,
+      "drift_alert": true
+    },
+    {
+      "batch": "batch_03",
+      "n": 437,
+      "start": "2024-05-25 15:00:00",
+      "end": "2024-06-12 19:00:00",
+      "sha256": "6c415dbcfb578839c1fdd37f337e1e28ad10d0efc09aec0c738359811d994178",
+      "scores": {
+        "mae": 346.29693344022985,
+        "rmse": 522.3991385297978,
+        "wape": 7.1726074285309585,
+        "bias": -15.555640952825847
+      },
+      "baseline": {
+        "mae": 859.5148741418765,
+        "rmse": 1243.731618426085,
+        "wape": 17.802533536633053,
+        "bias": -89.57437070938215
+      },
+      "psi": {
+        "lag_1": 0.09457583270963608,
+        "lag_168": 0.10048250407351894,
+        "hour_of_day": 0.0004749730646187456
+      },
+      "issues": [],
+      "gain": 59.71018723952087,
+      "passes": true,
+      "drift_alert": false
+    },
+    {
+      "batch": "batch_04",
+      "n": 436,
+      "start": "2024-06-12 20:00:00",
+      "end": "2024-06-30 23:00:00",
+      "sha256": "3736cbbf483de46fdcbcc236bd6c7e2b50cb64a2769178dfbdb1309a093226d9",
+      "scores": {
+        "mae": 359.4052042305056,
+        "rmse": 528.8439129681697,
+        "wape": 7.457231463219657,
+        "bias": 102.84213675152586
+      },
+      "baseline": {
+        "mae": 569.8646788990826,
+        "rmse": 843.7588912205674,
+        "wape": 11.824015799555042,
+        "bias": 121.66743119266054
+      },
+      "psi": {
+        "lag_1": 0.08936247010441545,
+        "lag_168": 0.17101769619089074,
+        "hour_of_day": 0.000433777768521608
+      },
+      "issues": [],
+      "gain": 36.93148258901782,
+      "passes": true,
+      "drift_alert": false
+    }
+  ],
+  "corrupt": [
+    {
+      "rule": "D-02",
+      "severity": "block",
+      "count": 1,
+      "reason": "Повтор ключа или пересечение с историей"
+    },
+    {
+      "rule": "D-03",
+      "severity": "block",
+      "count": 1,
+      "reason": "Число поездок отсутствует, отрицательно или нецелое"
+    },
+    {
+      "rule": "D-04",
+      "severity": "block",
+      "count": 2,
+      "reason": "Разрыв часовой сетки внутри порции или на её границе"
+    },
+    {
+      "rule": "D-06",
+      "severity": "warn",
+      "count": 10,
+      "reason": "Погода вне диапазона считается пропущенной"
+    },
+    {
+      "rule": "D-07",
+      "severity": "block",
+      "count": 1,
+      "reason": "Покрытие погоды ниже 99% или разрыв не заполняется из прошлого"
+    },
+    {
+      "rule": "D-08",
+      "severity": "warn",
+      "count": 2,
+      "reason": "Календарь пересчитывается из времени"
+    }
+  ],
+  "repair": [
+    {
+      "rule": "D-06",
+      "severity": "warn",
+      "count": 1,
+      "reason": "Погода вне диапазона считается пропущенной"
+    }
+  ],
+  "corrupt_zone": [
+    {
+      "rule": "D-05",
+      "severity": "block",
+      "count": 1,
+      "reason": "Зона отсутствует в справочнике"
+    },
+    {
+      "rule": "D-09",
+      "severity": "block",
+      "count": 1,
+      "reason": "Городской факт не совпадает с суммой по зонам"
+    }
+  ],
+  "weekly": [
+    {
+      "start": "2024-04-19 05:00:00",
+      "end": "2024-04-26 04:00:00",
+      "mae": 250.16568609585283,
+      "baseline_mae": 460.26785714285717
+    },
+    {
+      "start": "2024-04-26 05:00:00",
+      "end": "2024-05-03 04:00:00",
+      "mae": 262.6326857343603,
+      "baseline_mae": 493.4642857142857
+    },
+    {
+      "start": "2024-05-03 05:00:00",
+      "end": "2024-05-10 04:00:00",
+      "mae": 264.68250729500875,
+      "baseline_mae": 493.98214285714283
+    },
+    {
+      "start": "2024-05-10 05:00:00",
+      "end": "2024-05-17 04:00:00",
+      "mae": 330.1284010544203,
+      "baseline_mae": 431.5833333333333
+    },
+    {
+      "start": "2024-05-17 05:00:00",
+      "end": "2024-05-24 04:00:00",
+      "mae": 305.3026376911322,
+      "baseline_mae": 423.6904761904762
+    },
+    {
+      "start": "2024-05-24 05:00:00",
+      "end": "2024-05-31 04:00:00",
+      "mae": 389.3233163116357,
+      "baseline_mae": 1149.2857142857142
+    },
+    {
+      "start": "2024-05-31 05:00:00",
+      "end": "2024-06-07 04:00:00",
+      "mae": 401.53133129425146,
+      "baseline_mae": 1084.142857142857
+    },
+    {
+      "start": "2024-06-07 05:00:00",
+      "end": "2024-06-14 04:00:00",
+      "mae": 289.60576079671233,
+      "baseline_mae": 372.3452380952381
+    },
+    {
+      "start": "2024-06-14 05:00:00",
+      "end": "2024-06-21 04:00:00",
+      "mae": 359.7738417811525,
+      "baseline_mae": 541.0535714285714
+    },
+    {
+      "start": "2024-06-21 05:00:00",
+      "end": "2024-06-28 04:00:00",
+      "mae": 331.79143239353107,
+      "baseline_mae": 553.8392857142857
+    }
+  ],
+  "consecutive_alert": true
+}

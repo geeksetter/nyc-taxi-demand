@@ -1,0 +1,70 @@
+{
+  "raw": {
+    "city_hourly.csv": {
+      "rows": 4368,
+      "columns": 18,
+      "source": "Курсовая работа: results/city_hourly_dataset.csv",
+      "sha256": "c18b1c0b283f4a6635a5182fa21a69e04ea85a1c37d891f64aaa6d3222fd165c"
+    },
+    "hourly_zone.parquet": {
+      "rows": 509668,
+      "columns": 5,
+      "source": "Курсовая работа: data/hourly_zone.parquet; агрегация NYC TLC",
+      "sha256": "540c8c9ae5c1e210a86714345418c39e449663ee6c34054c234771612e7c5c43"
+    },
+    "weather.json": {
+      "rows": 4368,
+      "source": "Курсовая работа: data/weather.json; Open-Meteo",
+      "sha256": "e7b3a68cacdfa6ab3b19f7139e5bfcf627c64d7caf41ca26db258d14ddcbc4df"
+    },
+    "taxi_zone_lookup.csv": {
+      "rows": 265,
+      "source": "Курсовая работа: data/taxi_zone_lookup.csv; NYC TLC",
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    }
+  },
+  "parts": [
+    {
+      "file": "data/initial/initial.csv",
+      "rows": 2621,
+      "start": "2024-01-01 00:00:00",
+      "end": "2024-04-19 04:00:00",
+      "share_percent": 60.00457875457875,
+      "sha256": "abfc93808d9fc4c0df6793fc4d9a577278b3a4c1093a3d1f293bcfff63f29f20"
+    },
+    {
+      "file": "data/incoming/batch_01.csv",
+      "rows": 437,
+      "start": "2024-04-19 05:00:00",
+      "end": "2024-05-07 09:00:00",
+      "share_percent": 10.004578754578755,
+      "sha256": "2bfd4fd490e1b5840555693e97582ccb09c9682db5f69f7fa11f920e9720253c"
+    },
+    {
+      "file": "data/incoming/batch_02.csv",
+      "rows": 437,
+      "start": "2024-05-07 10:00:00",
+      "end": "2024-05-25 14:00:00",
+      "share_percent": 10.004578754578755,
+      "sha256": "3fbc6bcca85c49dfa010489e5a27e62a8cdf0aa9e5c0a340b2abdd2a024f1e27"
+    },
+    {
+      "file": "data/incoming/batch_03.csv",
+      "rows": 437,
+      "start": "2024-05-25 15:00:00",
+      "end": "2024-06-12 19:00:00",
+      "share_percent": 10.004578754578755,
+      "sha256": "6c415dbcfb578839c1fdd37f337e1e28ad10d0efc09aec0c738359811d994178"
+    },
+    {
+      "file": "data/incoming/batch_04.csv",
+      "rows": 436,
+      "start": "2024-06-12 20:00:00",
+      "end": "2024-06-30 23:00:00",
+      "share_percent": 9.981684981684982,
+      "sha256": "3736cbbf483de46fdcbcc236bd6c7e2b50cb64a2769178dfbdb1309a093226d9"
+    }
+  ],
+  "split": "chronological 60 percent plus four parts",
+  "source": "Почасовые агрегаты NYC TLC и погода Open-Meteo из учебного проекта taxi_demand"
+}

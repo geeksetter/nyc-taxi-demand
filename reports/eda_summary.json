@@ -1,0 +1,282 @@
+{
+  "rows": 4368,
+  "initial_rows": 2621,
+  "eda_rows": 2620,
+  "initial_end": "2024-04-19 04:00:00",
+  "actual_sum_full": 20331944,
+  "csv_sum_full": 20336874,
+  "synthetic_trip_count": 4930,
+  "initial_actual_trips": 11756168,
+  "zone_initial_rows": 293787,
+  "stats": {
+    "count": 2620.0,
+    "mean": 4487.087022900763,
+    "std": 2612.329853579327,
+    "min": 147.0,
+    "5%": 334.7500000000001,
+    "25%": 1923.0,
+    "50%": 5115.5,
+    "75%": 6374.0,
+    "95%": 8339.199999999999,
+    "max": 11671.0
+  },
+  "quality": {
+    "nulls": {
+      "hour": 0,
+      "trips": 0,
+      "temp": 0,
+      "precip": 0,
+      "wind": 0,
+      "snow": 0,
+      "hour_of_day": 0,
+      "dow": 0,
+      "day": 0,
+      "month": 0,
+      "week": 0,
+      "is_weekend": 0,
+      "is_holiday": 0,
+      "hour_sin": 0,
+      "hour_cos": 0,
+      "dow_sin": 0,
+      "dow_cos": 0,
+      "t_index": 0
+    },
+    "duplicate_rows": 0,
+    "duplicate_hours": 0,
+    "negative_trips": 0,
+    "noninteger_trips": 0,
+    "zero_trips": 0,
+    "negative_weather": 0,
+    "synthetic_hours": 1,
+    "real_utc_missing_hours": 0,
+    "iqr_bounds": [
+      -4753.5,
+      13050.5
+    ],
+    "iqr_flags": 0,
+    "missing_corr": {},
+    "calendar_mismatches": {
+      "hour_of_day": 0,
+      "dow": 0,
+      "month": 0,
+      "day": 0,
+      "week": 0,
+      "is_weekend": 0,
+      "is_holiday": 0
+    },
+    "source_trip_mismatches": 0,
+    "zone_nulls": 0,
+    "zone_duplicate_keys": 0,
+    "unknown_zone_ids": 0,
+    "negative_average_fare": 236,
+    "negative_average_distance": 0
+  },
+  "hypotheses": {
+    "weekday_peak_hour": 18,
+    "weekday_peak_mean": 8216.974683544304,
+    "weekday_low_hour": 3,
+    "weekday_low_mean": 364.4,
+    "peak_low_ratio": 22.549326793480528,
+    "night_weekday_mean": 910.690625,
+    "night_weekend_mean": 4232.789915966387,
+    "night_weekday_n": 320,
+    "night_weekend_n": 119,
+    "corr_lag_1": 0.9341932591698134,
+    "corr_lag_24": 0.855648842801864,
+    "corr_lag_168": 0.9510973945483844,
+    "lag_168_pairs": 2452,
+    "corr_temp": 0.3896428518202879,
+    "corr_precip": 0.06070808162007906,
+    "rain_n": 219,
+    "dry_n": 2401,
+    "rain_mean": 5167.780821917808,
+    "dry_mean": 4424.999583506872,
+    "rain_adjusted": 5167.780821917808,
+    "dry_adjusted": 4949.8721461187215,
+    "rain_common_strata": 196,
+    "rain_matched_n": 219,
+    "holiday_n": 72,
+    "holiday_mean": 3251.652777777778,
+    "nonholiday_mean": 4521.997252747253,
+    "top20_share": 62.87803985108072
+  },
+  "batches": [
+    {
+      "file": "data/initial/initial.csv",
+      "rows": 2621,
+      "start": "2024-01-01 00:00:00",
+      "end": "2024-04-19 04:00:00",
+      "share_percent": 60.00457875457875,
+      "sha256": "abfc93808d9fc4c0df6793fc4d9a577278b3a4c1093a3d1f293bcfff63f29f20"
+    },
+    {
+      "file": "data/incoming/batch_01.csv",
+      "rows": 437,
+      "start": "2024-04-19 05:00:00",
+      "end": "2024-05-07 09:00:00",
+      "share_percent": 10.004578754578755,
+      "sha256": "2bfd4fd490e1b5840555693e97582ccb09c9682db5f69f7fa11f920e9720253c"
+    },
+    {
+      "file": "data/incoming/batch_02.csv",
+      "rows": 437,
+      "start": "2024-05-07 10:00:00",
+      "end": "2024-05-25 14:00:00",
+      "share_percent": 10.004578754578755,
+      "sha256": "3fbc6bcca85c49dfa010489e5a27e62a8cdf0aa9e5c0a340b2abdd2a024f1e27"
+    },
+    {
+      "file": "data/incoming/batch_03.csv",
+      "rows": 437,
+      "start": "2024-05-25 15:00:00",
+      "end": "2024-06-12 19:00:00",
+      "share_percent": 10.004578754578755,
+      "sha256": "6c415dbcfb578839c1fdd37f337e1e28ad10d0efc09aec0c738359811d994178"
+    },
+    {
+      "file": "data/incoming/batch_04.csv",
+      "rows": 436,
+      "start": "2024-06-12 20:00:00",
+      "end": "2024-06-30 23:00:00",
+      "share_percent": 9.981684981684982,
+      "sha256": "3736cbbf483de46fdcbcc236bd6c7e2b50cb64a2769178dfbdb1309a093226d9"
+    }
+  ],
+  "columns": [
+    {
+      "name": "hour",
+      "dtype": "datetime64[ns]",
+      "unique_initial": 2621,
+      "min": "2024-01-01 00:00:00",
+      "max": "2024-04-19 04:00:00"
+    },
+    {
+      "name": "trips",
+      "dtype": "float64",
+      "unique_initial": 2200,
+      "min": "147.0",
+      "max": "11671.0"
+    },
+    {
+      "name": "temp",
+      "dtype": "float64",
+      "unique_initial": 301,
+      "min": "-9.0",
+      "max": "24.8"
+    },
+    {
+      "name": "precip",
+      "dtype": "float64",
+      "unique_initial": 62,
+      "min": "0.0",
+      "max": "14.8"
+    },
+    {
+      "name": "wind",
+      "dtype": "float64",
+      "unique_initial": 340,
+      "min": "0.0",
+      "max": "57.3"
+    },
+    {
+      "name": "snow",
+      "dtype": "float64",
+      "unique_initial": 23,
+      "min": "0.0",
+      "max": "2.38"
+    },
+    {
+      "name": "hour_of_day",
+      "dtype": "int64",
+      "unique_initial": 24,
+      "min": "0",
+      "max": "23"
+    },
+    {
+      "name": "dow",
+      "dtype": "int64",
+      "unique_initial": 7,
+      "min": "0",
+      "max": "6"
+    },
+    {
+      "name": "day",
+      "dtype": "int64",
+      "unique_initial": 31,
+      "min": "1",
+      "max": "31"
+    },
+    {
+      "name": "month",
+      "dtype": "int64",
+      "unique_initial": 4,
+      "min": "1",
+      "max": "4"
+    },
+    {
+      "name": "week",
+      "dtype": "int64",
+      "unique_initial": 16,
+      "min": "1",
+      "max": "16"
+    },
+    {
+      "name": "is_weekend",
+      "dtype": "int64",
+      "unique_initial": 2,
+      "min": "0",
+      "max": "1"
+    },
+    {
+      "name": "is_holiday",
+      "dtype": "int64",
+      "unique_initial": 2,
+      "min": "0",
+      "max": "1"
+    },
+    {
+      "name": "hour_sin",
+      "dtype": "float64",
+      "unique_initial": 20,
+      "min": "-1.0",
+      "max": "1.0"
+    },
+    {
+      "name": "hour_cos",
+      "dtype": "float64",
+      "unique_initial": 22,
+      "min": "-1.0",
+      "max": "1.0"
+    },
+    {
+      "name": "dow_sin",
+      "dtype": "float64",
+      "unique_initial": 7,
+      "min": "-0.9749279121818236",
+      "max": "0.9749279121818236"
+    },
+    {
+      "name": "dow_cos",
+      "dtype": "float64",
+      "unique_initial": 7,
+      "min": "-0.9009688679024191",
+      "max": "1.0"
+    },
+    {
+      "name": "t_index",
+      "dtype": "float64",
+      "unique_initial": 2621,
+      "min": "0.0",
+      "max": "2620.0"
+    }
+  ],
+  "source_hashes": {
+    "hourly_zone.parquet": "540c8c9ae5c1e210a86714345418c39e449663ee6c34054c234771612e7c5c43",
+    "taxi_zone_lookup.csv": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+    "city_hourly.csv": "c18b1c0b283f4a6635a5182fa21a69e04ea85a1c37d891f64aaa6d3222fd165c",
+    "weather.json": "e7b3a68cacdfa6ab3b19f7139e5bfcf627c64d7caf41ca26db258d14ddcbc4df"
+  },
+  "source": "Почасовые агрегаты NYC TLC и погода Open-Meteo из учебного проекта taxi_demand",
+  "seed": 42,
+  "eda_excludes": "Искусственный локальный час 2024-03-10 02:00:00"
+}

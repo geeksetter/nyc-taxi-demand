@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "target": "trips",
+  "forecast_horizon_hours": 1,
+  "initial_real_rows": 2620,
+  "train_real_rows": 2096,
+  "holdout_real_rows": 524,
+  "warmup_hours": 168,
+  "cv_splits": 5,
+  "cv_validation_hours": 240,
+  "cv_gap_hours": 0,
+  "main_metric": "MAE",
+  "aux_metrics": ["RMSE", "WAPE"],
+  "selection_tolerance_relative": 0.01,
+  "simplicity_order": ["seasonal", "ridge", "lasso", "tree", "knn", "forest", "boosting"],
+  "selection_rule": "Smallest complexity among candidates whose mean CV MAE is at most 1.01 times the minimum; within a family choose the lowest MAE.",
+  "regularization_alphas": [0.01, 0.1, 1, 10, 100, 1000, 10000],
+  "tree_depths": [2, 3, 4, 5, 6, 8, 10, 15, null],
+  "tuning_families": 2,
+  "holdout_use": "Reserved for practice 4; no predictions or metrics in practice 3.",
+  "validation_mode": "Sequential one-hour replay: past facts become available after each completed hour; this is not a fixed-origin 240-hour forecast."
+}
