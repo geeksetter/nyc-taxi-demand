@@ -59,11 +59,11 @@
   "test_end": "2024-04-19 04:00:00",
   "fit_meta": {
     "version": "v1",
-    "trained_at_utc": "2026-11-13T11:32:47.291931+00:00",
-    "source_commit": "aea24b5b8525e6068a9616738deac476b9b5f2a3",
+    "trained_at_utc": "2026-12-26T22:41:14.071701+00:00",
+    "source_commit": "1dde6bd8698f61d33c70f5316110f148a41b1f15",
     "data_sha256": "abfc93808d9fc4c0df6793fc4d9a577278b3a4c1093a3d1f293bcfff63f29f20",
     "plan_sha256": "8c36dad998ca629b93e4980f3532d30816ca7d3cae528699df6b0f7b15c48319",
-    "python": "3.12.14",
+    "python": "3.12.6",
     "platform": "macOS-26.4.1-arm64-arm-64bit",
     "scikit_learn": "1.7.2",
     "numpy": "2.3.5",
@@ -94,7 +94,7 @@
       "rmse_mean": 537.6516803054144,
       "wape_mean": 7.687355521608315,
       "train_mae_mean": 162.2722637333618,
-      "fit_seconds_mean": 0.20115777499740944,
+      "fit_seconds_mean": 0.21656860840157605,
       "nonzero_mean": null
     },
     "minimum_mae": 356.1925169144589,
@@ -202,29 +202,6 @@
       "src/features.py": "de8a70382dab6813955c1d1081c0c6dfcc8f87756bff912e7ab7af50b4f0ab8f",
       "scripts/train_pr3.py": "6a3c67fe55567903a93ed76f515057dcd02d42866c9b2190c2ffd09ebe2c2b08",
       "config/pr3_plan.json": "8c36dad998ca629b93e4980f3532d30816ca7d3cae528699df6b0f7b15c48319"
-    },
-    "execution_commit": "8e3a91ba1fda95a722fe98fda80f91c42dfe6512",
-    "requirements_sha256": "b0c81e40b1d77c1bdebab0b28dc52ec9d175da4a771cbceb6ab652ba1d8e6d7c",
-    "dependencies": {
-      "numpy": "2.3.5",
-      "pandas": "2.2.3",
-      "pyarrow": "26.0.1",
-      "matplotlib": "3.11.2",
-      "contourpy": "1.4.0",
-      "cycler": "0.12.1",
-      "fonttools": "4.68.0",
-      "kiwisolver": "1.5.1",
-      "pyparsing": "3.3.3",
-      "python-dateutil": "3.0.0",
-      "pytz": "2026.6",
-      "tzdata": "2026.6",
-      "six": "1.17.0",
-      "pillow": "13.0.0",
-      "packaging": "26.3",
-      "scikit-learn": "1.7.2",
-      "scipy": "1.16.3",
-      "joblib": "1.5.2",
-      "threadpoolctl": "3.6.0"
     }
   },
   "holdout": {
